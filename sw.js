@@ -38,9 +38,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
 
-  // Keep the isolated chat pilot out of the shared offline home-page cache.
-  if (url.pathname === '/chat-uji' || url.pathname.startsWith('/chat-uji/')) return
-
   // Aset build (nama file ber-hash): cache-first.
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
